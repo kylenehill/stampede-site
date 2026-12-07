@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seat Manager | Stampede Staff</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#CC0000;--red-bright:#E00000;--muted:rgba(255,255,255,.6);--line:rgba(255,255,255,.14);color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Barlow',sans-serif;background:#000;color:#fff;padding:1.25rem 1rem 3rem}
+  .wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:1.25rem}
+  h1{font-family:'Rye',serif;color:var(--red);font-size:clamp(1.6rem,6vw,2.4rem);text-align:center}
+  .sub{text-align:center;color:var(--muted);font-size:.9rem}
+  .card{border:2px solid var(--red);background:#0a0000;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+  h2{font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+  label{font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  input{width:100%;font:1rem 'Barlow',sans-serif;background:#000;color:#fff;border:1px solid rgba(204,0,0,.5);padding:.65rem .7rem;min-height:44px}
+  .row{display:flex;gap:.6rem;flex-wrap:wrap}
+  .row>*{flex:1 1 160px}
+  button{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;padding:.7rem 1rem;min-height:44px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.5;cursor:wait}
+  .msg{padding:.7rem .85rem;border:1px solid rgba(204,0,0,.5);background:#1a0000;font-size:.92rem;line-height:1.5}
+  .msg.ok{border-color:#4caf50;background:rgba(0,150,0,.15);color:#c8f5c8}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;text-align:center}
+  .stats div{border:1px solid var(--line);padding:.6rem}
+  .stats b{display:block;font-family:'Oswald',sans-serif;font-size:1.6rem;color:var(--red-bright)}
+  .stats span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-size:.75rem}
+  td.mono{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted);word-break:break-all}
+  .hint{color:var(--muted);font-size:.85rem;line-height:1.5}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Seat Manager</h1>
+  <p class="sub">New Year's Eve 2026 &middot; staff only</p>
+
+  <div class="card" id="login">
+    <h2>Sign in</h2>
+    <label for="key">Staff password (the ADMIN_KEY secret)</label>
+    <input id="key" type="password" autocomplete="current-password">
+    <button id="go">Sign in</button>
+    <div class="msg" id="loginMsg" hidden></div>
+  </div>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:1.25rem">
+    <div class="stats"><div><b id="nOpen">0</b><span>Open</span></div><div><b id="nHeld">0</b><span>At checkout</span></div><div><b id="nSold">0</b><span>Sold</span></div></div>
+
+    <div class="card">
+      <h2>Mark seats sold or free them</h2>
+      <label for="seats">Seats (for example: 3A, 3B, 12C)</label>
+      <input id="seats" autocapitalize="characters" placeholder="3A, 3B">
+      <label for="note">Note (name, phone sale, refund...)</label>
+      <input id="note" placeholder="Phone sale - Smith">
+      <div class="row"><button id="sell">Mark sold</button><button class="ghost" id="release">Free these seats</button></div>
+      <div class="msg" id="msg" hidden></div>
+      <p class="hint">Use "Free these seats" only after a refund. The seats go straight back on sale on the website.</p>
+    </div>
+
+    <div class="card">
+      <div class="row" style="align-items:center"><h2 style="flex:1 1 auto">Sold seats</h2><button class="ghost" id="reload" style="flex:0 0 auto">Refresh</button></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Seat</th><th>How</th><th>Note / Square order</th><th>When</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <div class="card" id="holdsCard" hidden>
+      <h2>At checkout right now</h2>
+      <div id="holds" class="hint"></div>
+    </div>
+    <button class="ghost" id="out">Sign out</button>
+  </div>
+</div>
+<script>
+const API = "https://stampede-tickets.kylene-hill14.workers.dev";
+const $ = id => document.getElementById(id);
+const order = (a,b) => parseInt(a)-parseInt(b) || a.localeCompare(b);
+let KEY = ""; try { KEY = sessionStorage.getItem("stampedeAdmin") || ""; } catch (e) {}
+function msg(el, text, ok){ el.textContent = text; el.className = "msg" + (ok ? " ok" : ""); el.hidden = false; }
+async function call(method, body){
+  const r = await fetch(API + "/admin", { method, headers: { "Authorization": "Bearer " + KEY, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || "Request failed"), { status: r.status });
+  return d;
+}
+function show(d){
+  const sold = Object.entries(d.sold).sort((a,b) => order(a[0],b[0]));
+  const held = Object.values(d.holds).flatMap(h => h.seats);
+  $("nSold").textContent = sold.length; $("nHeld").textContent = held.length; $("nOpen").textContent = d.open - held.length;
+  const how = { presold: "Before launch", staff: "Staff", online: "Website" };
+  $("rows").innerHTML = sold.map(([s,v]) => `<tr><td><b>${s}</b></td><td>${how[v.by] || v.by}</td><td class="mono">${(v.note || v.order || "").replace(/[<>&]/g, "")}</td><td>${v.at ? new Date(v.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""}</td></tr>`).join("");
+  $("holdsCard").hidden = !held.length;
+  $("holds").textContent = Object.values(d.holds).map(h => h.seats.sort(order).join(", ") + " (until " + new Date(h.expires).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ")").join(" · ");
+}
+async function load(){
+  try { show(await call("GET")); $("login").hidden = true; $("app").hidden = false; }
+  catch (e) {
+    $("login").hidden = false; $("app").hidden = true;
+    if (KEY) msg($("loginMsg"), e.status === 401 ? "That password didn't work." : "Couldn't reach the seat system. Check your connection and try again.");
+  }
+}
+$("go").onclick = () => { KEY = $("key").value.trim(); try { sessionStorage.setItem("stampedeAdmin", KEY); } catch (e) {} load(); };
+$("key").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+$("out").onclick = () => { KEY = ""; try { sessionStorage.removeItem("stampedeAdmin"); } catch (e) {} $("key").value = ""; $("loginMsg").hidden = true; load(); };
+$("reload").onclick = load;
+async function change(kind){
+  const seats = $("seats").value.toUpperCase().split(/[\s,;]+/).filter(Boolean);
+  if (!seats.length) return msg($("msg"), "Type at least one seat, like 3A.");
+  if (kind === "release" && !confirm("Free " + seats.join(", ") + "? They will go back on sale on the website.")) return;
+  $("sell").disabled = $("release").disabled = true;
+  try {
+    const d = await call("POST", kind === "sell" ? { sell: seats, note: $("note").value.trim() } : { release: seats });
+    show(d);
+    const bad = kind === "sell" ? seats.filter(s => !d.sold[s]) : [];
+    msg($("msg"), (kind === "sell" ? "Marked sold: " : "Freed: ") + seats.filter(s => !bad.includes(s)).join(", ") + (bad.length ? ". Not a real seat: " + bad.join(", ") : "."), !bad.length);
+    $("seats").value = ""; $("note").value = "";
+  } catch (e) { msg($("msg"), e.status === 401 ? "Your sign-in expired. Sign in again." : "That didn't save. Try again."); }
+  $("sell").disabled = $("release").disabled = false;
+}
+$("sell").onclick = () => change("sell");
+$("release").onclick = () => change("release");
+load();
+</script>
+</body>
+</html>
