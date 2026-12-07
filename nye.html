@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z01LL2BXX9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Z01LL2BXX9');
+
+  // Count phone-call and DoorDash order clicks as GA4 events.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (href.indexOf('tel:') === 0) gtag('event', 'call_click');
+    else if (href.indexOf('doordash.com') !== -1) gtag('event', 'order_online_click');
+  });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year's Eve Tickets | Stampede Bar &amp; Grill Livermore</title>
+<meta name="description" content="New Year's Eve Dinner, Dancing &amp; Live Music at Stampede Bar &amp; Grill, Thursday December 31, 2026. Pick your seats and buy tickets, $100 per seat.">
+<!-- Live but unlisted: not in the nav, not in sitemap.xml, and kept out of search until it is announced. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://stampedelivermore.com/nye.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Oswald:wght@400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:#000; --black-soft:#0d0000; --black-mid:#111; --red:#CC0000; --red-bright:#E00000; --red-dark:#7a0000;
+    --gold:#d9a441; --white:#fff; --white-dim:rgba(255,255,255,.88); --white-muted:rgba(255,255,255,.6);
+    --border-red:rgba(204,0,0,.45); --border-white:rgba(255,255,255,.13); --nav-h:80px; --c:34px; --g:3px;
+    color-scheme:dark;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+  img{max-width:100%}
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);background:var(--black);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;border-bottom:2px solid var(--red)}
+  .nav-logo img{height:64px;width:auto;display:block}
+  .nav-links{display:flex;list-style:none}
+  .nav-links li a{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none;padding:.5rem .85rem;white-space:nowrap;border-bottom:3px solid transparent}
+  .nav-links li a:hover,.nav-links li a.active{color:var(--red)}
+  .nav-links li a.active{border-bottom-color:var(--red)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{display:block;width:26px;height:2px;background:var(--white);border-radius:2px;transition:transform .3s,opacity .3s}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--black);z-index:999;border-bottom:2px solid var(--red);flex-direction:column}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none;padding:.9rem 2rem;border-bottom:1px solid var(--border-white)}
+  .page{padding-top:var(--nav-h)}
+  .section{padding:3.5rem 2rem}
+  .container{max-width:1140px;margin:0 auto}
+  .eyebrow{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--white-muted);margin-bottom:.5rem;text-align:center}
+  h1,h2{font-family:'Rye',serif;color:var(--red);text-shadow:2px 2px 0 rgba(0,0,0,.8);line-height:1.15;text-align:center}
+  h1{font-size:clamp(2rem,6vw,3.6rem)}
+  h2{font-size:clamp(1.6rem,4vw,2.6rem);margin-bottom:.5rem}
+  .red-dotted{height:0;border-top:2px dotted var(--red);max-width:420px;margin:.9rem auto 1.75rem}
+  .meta{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;font-size:clamp(1rem,2.4vw,1.25rem);color:var(--white)}
+  .meta span{color:var(--red-bright)}
+  .btn{display:inline-block;font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:.8rem 2rem;cursor:pointer;text-decoration:none;border:2px solid var(--red);background:var(--red);color:var(--white);text-align:center;transition:background .15s}
+  .btn:hover{background:var(--red-bright)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .cta-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+
+  .flyers{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+  .flyers a{display:block;border:2px solid var(--border-red)}
+  .flyers img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+
+  .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}
+  .info div{border:1px solid var(--border-red);background:var(--black-soft);padding:1rem 1.1rem}
+  .info h3{font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+  .info p{color:var(--white-dim);font-size:.95rem;line-height:1.6}
+  .info a{color:var(--red-bright)}
+
+  /* seat map */
+  .seats-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.5rem}
+  .box{border:2px solid var(--red);min-width:0;background:#050000}
+  .box-head{border-bottom:2px solid var(--red);padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--white-muted)}
+  .box-head b{color:var(--white)}
+  .box-head b.r{color:var(--red-bright)}
+  .legend{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;padding:.75rem 1rem;border-bottom:1px solid var(--border-white);font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white-muted)}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .sw{width:14px;height:14px;border:2px solid rgba(255,255,255,.55);background:#000;display:inline-block}
+  .sw.sel{background:var(--red);border-color:var(--red)}
+  .sw.sold{background:#1a1a1a;border-color:#333}
+  .sw.hi{background:rgba(217,164,65,.28);border-color:var(--gold)}
+  .sw.lo{background:rgba(120,70,40,.4);border-color:#7a4a2a}
+  .hint{display:none;padding:.5rem 1rem;font-size:.8rem;color:var(--white-muted);border-bottom:1px solid var(--border-white)}
+  .scroller{overflow:auto;-webkit-overflow-scrolling:touch}
+  .room{display:grid;grid-template-columns:repeat(29,var(--c));grid-auto-rows:var(--c);gap:var(--g);padding:1rem;width:max-content;margin:0 auto;position:relative}
+  .surf{border-radius:4px;z-index:0;margin:-4px}
+  .surf.hi{background:rgba(217,164,65,.18);border:1px solid rgba(217,164,65,.6)}
+  .surf.lo{background:rgba(120,70,40,.35);border:1px solid #7a4a2a}
+  .area{z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--white-muted);background:#161010;border:1px dashed rgba(255,255,255,.25);padding:2px;line-height:1.25}
+  .area.stage{font-family:'Rye',serif;letter-spacing:.15em;font-size:1rem;color:var(--white);background:var(--red-dark);border:1px solid var(--red)}
+  .area.vip{background:#1c0d00;border:1px solid var(--gold);color:var(--gold);text-decoration:none;cursor:pointer}
+  .area.vip:hover{background:#2a1400}
+  .area.vert{writing-mode:vertical-rl}
+  .seat{z-index:2;font-family:'Oswald',sans-serif;font-weight:500;font-size:.68rem;padding:0;background:#000;color:var(--white);border:2px solid rgba(255,255,255,.55);border-radius:3px;cursor:pointer;transition:background .1s,border-color .1s;touch-action:manipulation}
+  .seat:hover:not(:disabled){border-color:var(--red-bright);color:var(--red-bright)}
+  .seat.sel,.seat.sel:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+  .seat:disabled{background:#1a1a1a;border-color:#2c2c2c;color:#555;cursor:not-allowed;text-decoration:line-through}
+  .seat:focus-visible,.btn:focus-visible,.tbl-btn:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+
+  /* by-table picker */
+  .bytable{padding:1rem;border-top:1px solid var(--border-white)}
+  .bytable label{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white-muted);display:block;margin-bottom:.5rem}
+  .tbl-list{display:flex;flex-wrap:wrap;gap:6px}
+  .tbl-btn{font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:.05em;background:#000;color:var(--white);border:1px solid var(--border-red);padding:.45rem .7rem;cursor:pointer;min-height:40px}
+  .tbl-btn small{display:block;font-size:.65rem;color:var(--white-muted);letter-spacing:.08em;text-transform:uppercase}
+  .tbl-btn.on{border-color:var(--red);background:#1a0000}
+  .tbl-btn.full{opacity:.45}
+  .tbl-seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:.9rem}
+  .tbl-seats .seat{width:48px;height:44px;font-size:.85rem}
+  .tbl-seats .none{color:var(--white-muted);font-size:.9rem}
+
+  /* order panel */
+  .order{max-width:640px;width:100%;margin:0 auto}
+  .order-body{padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+  .order h3{font-family:'Rye',serif;color:var(--red);font-size:1.25rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+  .chip{font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:.05em;border:1px solid var(--red);padding:.15rem .5rem;cursor:pointer;background:none;color:var(--white)}
+  .chip::after{content:" \00d7";color:var(--white-muted)}
+  .empty{color:var(--white-muted);font-size:.9rem}
+  .line{display:flex;justify-content:space-between;font-family:'Oswald',sans-serif;font-size:.95rem;color:var(--white-dim);font-variant-numeric:tabular-nums}
+  .total{border-top:2px dotted var(--red);padding-top:.7rem;font-size:1.15rem;font-weight:700;color:var(--white);text-transform:uppercase}
+  .total span:last-child{color:var(--red-bright)}
+  .small{color:var(--white-muted);font-size:.82rem;line-height:1.6}
+  .small a{color:var(--red-bright)}
+  .steps{border:1px solid var(--gold);background:#120a00;padding:.9rem;font-size:.9rem;line-height:1.55;color:var(--white-dim)}
+  .steps ol{padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
+  .steps b{color:var(--white)}
+  .steps .btn{width:100%;margin-top:.4rem;padding:.65rem 1rem;font-size:.85rem}
+  .copied{color:#9be59b;font-size:.8rem}
+
+  /* mobile bottom bar */
+  .bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:900;background:#0a0000;border-top:2px solid var(--red);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:.75rem}
+  .bar .t{font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:.05em}
+  .bar .t b{color:var(--red-bright)}
+  .bar .btn{padding:.6rem 1.1rem;font-size:.85rem}
+
+  .bar.show:not(.away){display:flex}
+  body.has-bar footer{padding-bottom:5rem}
+  footer{background:var(--black);color:var(--white-muted);text-align:center;padding:1.75rem 2rem;font-size:.85rem;border-top:2px solid var(--red);font-family:'Oswald',sans-serif;letter-spacing:.05em}
+  footer a{color:var(--red)}
+
+  @media (max-width:1000px){
+    .nav-links{display:none}.hamburger{display:flex}
+  }
+  @media (max-width:700px){
+    :root{--nav-h:64px;--c:30px;--g:2px}
+    .nav-logo img{height:50px}
+    nav{padding:0 1rem}
+    .section{padding:2.25rem 1rem}
+    .flyers{grid-template-columns:1fr;gap:1rem}
+    .info{grid-template-columns:1fr}
+    .hint{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/"><img src="images/logo.webp" alt="Stampede Bar &amp; Grill Livermore"></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="events.html" class="active">Events</a></li>
+    <li><a href="/#home-contact">Contact</a></li>
+    <li><a href="faq.html">FAQ's</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a><a href="our-story.html">Our Story</a><a href="menu.html">Menu</a><a href="events.html">Events</a><a href="/#home-contact">Contact</a><a href="faq.html">FAQ's</a>
+</div>
+
+<div class="page">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Dinner &middot; Dancing &middot; Live Music</p>
+      <h1>New Year's Eve at Stampede</h1>
+      <div class="red-dotted"></div>
+      <p class="meta">Thursday, December 31, 2026 &middot; 7 PM &ndash; Midnight &middot; <span>$100 per seat</span></p>
+      <div class="cta-row">
+        <a class="btn" href="#seats">Pick Your Seats</a>
+        <a class="btn ghost" href="tel:+19252008783">Call (925) 200-8783</a>
+      </div>
+
+      <div class="flyers">
+        <a href="images/events/new-years-eve.webp" target="_blank" rel="noopener"><img src="images/events/new-years-eve.webp" width="1024" height="1536" alt="New Year's Eve flyer: Dinner, Dancing and Live Music with East Bay Groove Line, Thursday December 31, 2026, 7 PM to midnight, $100 per ticket. Includes your choice of entrée, your first beverage, your table for the evening, dance lessons, music by East Bay Groove Line and a champagne toast at midnight."></a>
+        <a href="images/events/nye-details.webp" target="_blank" rel="noopener"><img src="images/events/nye-details.webp" width="1024" height="1535" alt="New Year's Eve Dinner and Celebration menu: choice of Salmon, Shrimp Scampi, 8 oz Prime Rib, Tenderloin Tip or Chicken Alfredo. Add $15 for NY Steak or Half Rack of Ribs; add $20 for 14 oz Prime Rib or Surf and Turf. First drink: 16 oz pint of beer, glass of wine or well cocktail. Line dance lessons by NorCal Stompers, music by East Bay Groove Line, champagne toast at midnight." loading="lazy"></a>
+      </div>
+
+      <div class="info">
+        <div><h3>Your $100 ticket includes</h3><p>Your choice of entr&eacute;e, your first drink, your seat for the evening, line dance lessons by NorCal Stompers, East Bay Groove Line, and a champagne toast at midnight.</p></div>
+        <div><h3>Entr&eacute;e upgrades</h3><p>+$15: NY Steak or Half Rack of Ribs.<br>+$20: 14 oz Prime Rib or Surf &amp; Turf.</p></div>
+        <div><h3>Where</h3><p>Stampede Bar &amp; Grill<br>1790 First Street, Livermore<br><a href="tel:+19252008783">(925) 200-8783</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="seats" style="padding-top:0">
+    <div class="container">
+      <p class="eyebrow">Tickets</p>
+      <h2>Pick Your Seats</h2>
+      <div class="red-dotted" style="margin-bottom:0"></div>
+
+      <div class="seats-wrap">
+        <div class="box">
+          <div class="box-head"><span>&#9733; Floor Plan &#9733;</span><span><b class="r" id="openCount">0</b> <b>seats open</b></span></div>
+          <div class="legend">
+            <span><i class="sw"></i>Open</span>
+            <span><i class="sw sel"></i>Your seats</span>
+            <span><i class="sw sold"></i>Sold</span>
+            <span><i class="sw hi"></i>High-top table</span>
+            <span><i class="sw lo"></i>Low-top table</span>
+          </div>
+          <p class="hint">Swipe the floor plan to see the whole room, or pick a table below.</p>
+          <div class="scroller" id="scroller"><div class="room" id="room"></div></div>
+          <div class="bytable">
+            <label>Or pick by table</label>
+            <div class="tbl-list" id="tblList"></div>
+            <div class="tbl-seats" id="tblSeats"></div>
+          </div>
+        </div>
+
+        <aside class="box order" id="order" aria-live="polite">
+          <div class="box-head"><span>&#9733; Your Order &#9733;</span></div>
+          <div class="order-body">
+            <h3>Your Seats</h3>
+            <div class="chips" id="chips"></div>
+            <div class="line"><span id="qty">0 tickets</span><span id="sub">$0</span></div>
+            <div class="line total"><span>Total</span><span id="total">$0</span></div>
+            <button class="btn" id="buy" disabled>Buy Tickets</button>
+            <div class="steps" id="steps" hidden>
+              <ol>
+                <li>Copy your seats: <b id="seatText"></b><button class="btn ghost" id="copy" type="button">Copy seat numbers</button><span class="copied" id="copied" hidden>Copied.</span></li>
+                <li>On the Square checkout, buy <b id="qtyText"></b> and add your seat numbers in the order note.</li>
+                <li>We'll confirm your seats. Questions? Call <a href="tel:+19252008783">(925) 200-8783</a>.</li>
+              </ol>
+              <a class="btn" id="squareLink" href="https://square.link/u/ho3xu0sA" target="_blank" rel="noopener">Continue to Square checkout</a>
+            </div>
+            <p class="small">Tap open seats to add them. Entr&eacute;e choice and upgrades are picked at checkout.</p>
+            <p class="small"><b>Bar and perimeter seating</b> are first come, first served. <b>The Boar's Nest</b> is a private space: <a href="tel:+19252008783">call to reserve</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 Stampede Bar &amp; Grill &middot; All Rights Reserved</p><p style="margin-top:.4rem;font-size:.8rem;opacity:.6">1790 First Street, Livermore, CA 94550 &middot; <a href="tel:+19252008783">(925) 200-8783</a></p></footer>
+</div>
+
+<div class="bar" id="bar"><span class="t" id="barText"></span><a class="btn" href="#order">Checkout</a></div>
+
+<script>
+function toggleMobile(){document.getElementById("mobileMenu").classList.toggle("open");document.getElementById("hamburger").classList.toggle("open");}
+
+/* ===================== EVENT SETTINGS =====================
+   SOLD: seats already paid for. To mark more seats sold, add them here. */
+const PRICE = 100;
+const SOLD = [
+  "9A","9B","9C","9D","9E","9F","9G","9H","9I","9J",
+  "10A","10B","10C","10D","10E","10F","10G","10H","10I","10J",
+  "14A","14B","14C","14D","14E","14F","14G","14H","14I","14J","14K","14L",
+  "5A","5B","5C","5S","5T"
+];
+const HIGH_TOP = [3,4,5,6,7,8];          // tables 1, 2 and 9-14 are low top
+/* Seat positions from Event Seating Layout.xlsx: [seat, row, column, rowSpan, colSpan] */
+const SEATS = [["3K",5,8,1,2],["4K",5,13,1,2],["5K",5,17,1,2],["6K",5,21,1,2],["3J",6,8,1,1],["3L",6,9,1,1],["4J",6,13,1,1],["4L",6,14,1,1],["5J",6,17,1,1],["5L",6,18,1,1],["6J",6,21,1,1],["6L",6,22,1,1],["3I",7,8,1,1],["3M",7,9,1,1],["4I",7,13,1,1],["4M",7,14,1,1],["5I",7,17,1,1],["5M",7,18,1,1],["6I",7,21,1,1],["6M",7,22,1,1],["3H",8,8,1,1],["3N",8,9,1,1],["4H",8,13,1,1],["4N",8,14,1,1],["5H",8,17,1,1],["5N",8,18,1,1],["6H",8,21,1,1],["6N",8,22,1,1],["7A",8,28,1,1],["7B",8,29,1,1],["3G",9,8,1,1],["3O",9,9,1,1],["4G",9,13,1,1],["4O",9,14,1,1],["5G",9,17,1,1],["5O",9,18,1,1],["6G",9,21,1,1],["6O",9,22,1,1],["3F",10,8,1,1],["3P",10,9,1,1],["4F",10,13,1,1],["4P",10,14,1,1],["5F",10,17,1,1],["5P",10,18,1,1],["6F",10,21,1,1],["6P",10,22,1,1],["8A",10,28,1,1],["8B",10,29,1,1],["3E",11,8,1,1],["3Q",11,9,1,1],["4E",11,13,1,1],["4Q",11,14,1,1],["5E",11,17,1,1],["5Q",11,18,1,1],["6E",11,21,1,1],["6Q",11,22,1,1],["8D",11,28,1,1],["8C",11,29,1,1],["3D",12,8,1,1],["3R",12,9,1,1],["4D",12,13,1,1],["4R",12,14,1,1],["5D",12,17,1,1],["5R",12,18,1,1],["6D",12,21,1,1],["6R",12,22,1,1],["3C",13,8,1,1],["3S",13,9,1,1],["4C",13,13,1,1],["4S",13,14,1,1],["5C",13,17,1,1],["5S",13,18,1,1],["6C",13,21,1,1],["6S",13,22,1,1],["3B",14,8,1,1],["3T",14,9,1,1],["4B",14,13,1,1],["4T",14,14,1,1],["5B",14,17,1,1],["5T",14,18,1,1],["6B",14,21,1,1],["6T",14,22,1,1],["3A",15,8,1,2],["4A",15,13,1,2],["5A",15,17,1,2],["6A",15,21,1,2],["9A",18,11,2,1],["9B",18,12,1,1],["9C",18,13,1,1],["9D",18,14,1,1],["9E",18,15,1,1],["9F",18,16,2,1],["10A",18,18,2,1],["10B",18,19,1,1],["10C",18,20,1,1],["10D",18,21,1,1],["10E",18,22,1,1],["10F",18,23,2,1],["9J",19,12,1,1],["9I",19,13,1,1],["9H",19,14,1,1],["9G",19,15,1,1],["10J",19,19,1,1],["10I",19,20,1,1],["10H",19,21,1,1],["10G",19,22,1,1],["14G",19,26,1,2],["14F",20,26,1,1],["14H",20,27,1,1],["2A",21,4,1,1],["2B",21,5,1,1],["2C",21,6,1,1],["2D",21,7,1,1],["2E",21,8,2,1],["14E",21,26,1,1],["14I",21,27,1,1],["2F",22,4,1,1],["2G",22,5,1,1],["2H",22,6,1,1],["2I",22,7,1,1],["11A",22,13,1,1],["11B",22,14,1,1],["12A",22,17,1,1],["12B",22,18,1,1],["13A",22,21,1,1],["13B",22,22,1,1],["13C",22,23,1,1],["14D",22,26,1,1],["14J",22,27,1,1],["11D",23,13,1,1],["11C",23,14,1,1],["12D",23,17,1,1],["12C",23,18,1,1],["13F",23,21,1,1],["13E",23,22,1,1],["13D",23,23,1,1],["14C",23,26,1,1],["14K",23,27,1,1],["14B",24,26,1,1],["14L",24,27,1,1],["1A",25,4,1,1],["1B",25,5,1,1],["1C",25,6,1,1],["1D",25,7,1,1],["1E",25,8,1,1],["1F",25,9,1,1],["1G",25,10,2,1],["14A",25,26,1,2],["1H",26,4,1,1],["1I",26,5,1,1],["1J",26,6,1,1],["1K",26,7,1,1],["1L",26,8,1,1],["1M",26,9,1,1]];
+/* Non-bookable areas: [label, row, col, rowSpan, colSpan, kind] */
+const AREAS = [
+  ["Bar &middot; first come, first served",1,7,1,17,""],
+  ["Perimeter",1,4,5,1,"vert"],["Perimeter",1,29,6,1,"vert"],["Perimeter",13,29,5,1,"vert"],["Perimeter",26,29,4,1,"vert"],
+  ["Boar's Nest<br>Call to reserve",14,1,5,2,"vip"],
+  ["Stage",32,18,5,12,"stage"]
+];
+/* ========================================================== */
+
+const sold = new Set(SOLD);
+const picks = new Set();
+const tableOf = s => parseInt(s, 10);
+const order = (a,b) => tableOf(a)-tableOf(b) || a.localeCompare(b);
+let openTable = null;
+
+function build(){
+  const room = document.getElementById("room");
+  // shrink rows that hold no seats or areas so the room stays compact
+  const used = new Set();
+  [...SEATS, ...AREAS.filter(a => a[5] !== "vert")].forEach(x => { for (let i = 0; i < x[3]; i++) used.add(x[1] + i); });
+  room.style.gridTemplateRows = Array.from({length: 36}, (_, i) => used.has(i + 1) ? "var(--c)" : "10px").join(" ");
+  // table surfaces behind the seats
+  const box = {};
+  SEATS.forEach(([s,r,c,rs,cs]) => { const t = tableOf(s), b = box[t] || (box[t] = {r0:r,c0:c,r1:r+rs,c1:c+cs});
+    b.r0=Math.min(b.r0,r); b.c0=Math.min(b.c0,c); b.r1=Math.max(b.r1,r+rs); b.c1=Math.max(b.c1,c+cs); });
+  Object.entries(box).forEach(([t,b]) => { const d = document.createElement("div");
+    d.className = "surf " + (HIGH_TOP.includes(+t) ? "hi" : "lo");
+    d.style.gridArea = `${b.r0} / ${b.c0} / ${b.r1} / ${b.c1}`; d.title = "Table " + t; room.appendChild(d); });
+  AREAS.forEach(([label,r,c,rs,cs,kind]) => {
+    const d = document.createElement(kind === "vip" ? "a" : "div");
+    d.className = "area " + kind; d.innerHTML = label; d.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`;
+    if (kind === "vip") { d.href = "tel:+19252008783"; d.setAttribute("aria-label","The Boar's Nest, private space. Call (925) 200-8783 to reserve"); }
+    room.appendChild(d);
+  });
+  SEATS.forEach(([s,r,c,rs,cs]) => { const b = seatBtn(s); b.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`; room.appendChild(b); });
+}
+function seatBtn(s){
+  const b = document.createElement("button");
+  b.className = "seat"; b.textContent = s; b.dataset.seat = s; b.type = "button";
+  const t = tableOf(s), kind = HIGH_TOP.includes(t) ? "high-top" : "low-top";
+  if (sold.has(s)) { b.disabled = true; b.setAttribute("aria-label", `Seat ${s}, table ${t}, ${kind}, sold`); }
+  else { b.setAttribute("aria-label", `Seat ${s}, table ${t}, ${kind}`); b.onclick = () => toggle(s); }
+  return b;
+}
+function toggle(s){ picks.has(s) ? picks.delete(s) : picks.add(s); document.getElementById("steps").hidden = true; render(); }
+function render(){
+  document.querySelectorAll(".seat[data-seat]").forEach(b => { const on = picks.has(b.dataset.seat); b.classList.toggle("sel", on); if (!b.disabled) b.setAttribute("aria-pressed", on); });
+  const list = [...picks].sort(order), n = list.length;
+  document.getElementById("openCount").textContent = SEATS.length - sold.size - n;
+  document.getElementById("chips").innerHTML = n ? list.map(s => `<button class="chip" type="button" data-rm="${s}" aria-label="Remove seat ${s}">${s}</button>`).join("") : '<span class="empty">No seats picked yet.</span>';
+  document.querySelectorAll("[data-rm]").forEach(c => c.onclick = () => toggle(c.dataset.rm));
+  document.getElementById("qty").textContent = `${n} ticket${n===1?"":"s"} × $${PRICE}`;
+  document.getElementById("sub").textContent = document.getElementById("total").textContent = "$" + (n*PRICE).toLocaleString();
+  document.getElementById("buy").disabled = !n;
+  const bar = document.getElementById("bar");
+  bar.classList.toggle("show", n > 0); document.body.classList.toggle("has-bar", n > 0);
+  document.getElementById("barText").innerHTML = `${n} seat${n===1?"":"s"} &middot; <b>$${(n*PRICE).toLocaleString()}</b>`;
+  renderTables();
+}
+function renderTables(){
+  const tables = [...new Set(SEATS.map(x => tableOf(x[0])))].sort((a,b)=>a-b);
+  document.getElementById("tblList").innerHTML = tables.map(t => {
+    const open = SEATS.filter(x => tableOf(x[0])===t && !sold.has(x[0])).length;
+    return `<button type="button" class="tbl-btn${t===openTable?" on":""}${open?"":" full"}" data-t="${t}" aria-expanded="${t===openTable}">Table ${t}<small>${HIGH_TOP.includes(t)?"High top":"Low top"} &middot; ${open?open+" open":"Sold out"}</small></button>`;
+  }).join("");
+  document.querySelectorAll(".tbl-btn").forEach(b => b.onclick = () => { openTable = (openTable === +b.dataset.t) ? null : +b.dataset.t; renderTables(); });
+  const box = document.getElementById("tblSeats"); box.innerHTML = "";
+  if (openTable !== null) {
+    const seats = SEATS.map(x => x[0]).filter(s => tableOf(s) === openTable).sort(order);
+    if (seats.every(s => sold.has(s))) box.innerHTML = '<span class="none">This table is sold out.</span>';
+    seats.forEach(s => { const b = seatBtn(s); b.classList.toggle("sel", picks.has(s)); if (!b.disabled) b.setAttribute("aria-pressed", picks.has(s)); box.appendChild(b); });
+  }
+}
+document.getElementById("buy").onclick = () => {
+  const list = [...picks].sort(order), n = list.length;
+  document.getElementById("seatText").textContent = list.join(", ");
+  document.getElementById("qtyText").textContent = n + " ticket" + (n===1?"":"s");
+  document.getElementById("copied").hidden = true;
+  document.getElementById("steps").hidden = false;
+  if (typeof gtag === "function") gtag("event", "nye_seats_chosen", { value: n * PRICE, seats: n });
+};
+document.getElementById("copy").onclick = async () => {
+  const text = "Seats: " + [...picks].sort(order).join(", ");
+  try { await navigator.clipboard.writeText(text); } catch (e) {
+    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove();
+  }
+  document.getElementById("copied").hidden = false;
+};
+document.getElementById("squareLink").onclick = () => { if (typeof gtag === "function") gtag("event", "nye_checkout_click", { seats: picks.size }); };
+build(); render();
+// hide the mobile checkout bar while the order box is on screen
+if ("IntersectionObserver" in window) new IntersectionObserver(e => document.getElementById("bar").classList.toggle("away", e[0].isIntersecting)).observe(document.getElementById("order"));
+// start the map scrolled to the middle of the room on small screens
+const sc = document.getElementById("scroller"); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+</script>
+</body>
+</html>
