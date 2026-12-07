@@ -1,0 +1,20 @@
+name = "stampede-tickets"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://stampedelivermore.com,https://www.stampedelivermore.com"
+SQUARE_LOCATION_ID = "LX6FQXFF9FH57"
+SQUARE_TICKET_VARIATION_ID = "JNEZMZIGNS3XFALE7A6N5YZX"
+SQUARE_API = "https://connect.squareup.com"
+RETURN_URL = "https://stampedelivermore.com/nye.html?paid=1"
+HOLD_MINUTES = "15"
+
+[[durable_objects.bindings]]
+name = "SEATS"
+class_name = "SeatBook"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SeatBook"]
