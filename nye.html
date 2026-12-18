@@ -103,6 +103,7 @@
   .area.stage{font-family:'Rye',serif;letter-spacing:.15em;font-size:1rem;color:var(--white);background:var(--red-dark);border:1px solid var(--red)}
   .area.vip{background:#1c0d00;border:1px solid var(--gold);color:var(--gold);text-decoration:none;cursor:pointer}
   .area.vip:hover{background:#2a1400}
+  .area.rsvd{background:#1a1a1a;border:1px solid var(--border-white);color:var(--white-muted)}
   .area.vert{writing-mode:vertical-rl}
   .seat{z-index:2;font-family:'Oswald',sans-serif;font-weight:500;font-size:.68rem;padding:0;background:#000;color:var(--white);border:2px solid rgba(255,255,255,.55);border-radius:3px;cursor:pointer;transition:background .1s,border-color .1s;touch-action:manipulation}
   .seat:hover:not(:disabled){border-color:var(--red-bright);color:var(--red-bright)}
@@ -268,7 +269,7 @@
               <a class="btn" id="squareLink" href="https://square.link/u/ho3xu0sA" target="_blank" rel="noopener">Continue to Square checkout</a>
             </div>
             <p class="small">Tap open seats to add them, then pick an entr&eacute;e for each seat.<span id="holdNote" hidden> Your seats are held for 15 minutes while you pay on Square.</span></p>
-            <p class="small"><b>Bar and perimeter seating</b> are first come, first served. <b>The Boar's Nest</b> is a private space: <a href="tel:+19252008783">call to reserve</a>.</p>
+            <p class="small"><b>Bar and perimeter seating</b> are first come, first served. <b>The Boar's Nest</b> is reserved for New Year's Eve.</p>
           </div>
         </aside>
       </div>
@@ -307,7 +308,7 @@ const SEATS = [["3K",5,8,1,2],["4K",5,13,1,2],["5K",5,17,1,2],["6K",5,21,1,2],["
 const AREAS = [
   ["Bar &middot; first come, first served",1,7,1,17,""],
   ["Perimeter",1,4,5,1,"vert"],["Perimeter",1,29,6,1,"vert"],["Perimeter",13,29,5,1,"vert"],["Perimeter",26,29,4,1,"vert"],
-  ["Boar's Nest<br>Call to reserve",14,1,5,2,"vip"],
+  ["Boar's Nest<br>Reserved",14,1,5,2,"rsvd"],
   ["Stage",32,18,5,12,"stage"]
 ];
 /* ========================================================== */
@@ -338,6 +339,7 @@ function build(){
     const d = document.createElement(kind === "vip" ? "a" : "div");
     d.className = "area " + kind; d.innerHTML = label; d.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`;
     if (kind === "vip") { d.href = "tel:+19252008783"; d.setAttribute("aria-label","The Boar's Nest, private space. Call (925) 200-8783 to reserve"); }
+    if (kind === "rsvd") d.setAttribute("aria-label","The Boar's Nest, reserved");
     room.appendChild(d);
   });
   SEATS.forEach(([s,r,c,rs,cs]) => { const b = seatBtn(s); b.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`; room.appendChild(b); });
