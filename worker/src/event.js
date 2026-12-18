@@ -4,7 +4,7 @@ export const EVENT_ID = "nye-2026";
 
 const RANGES = { 1: "ABCDEFGHIJKLM", 2: "ABCDEFGHI", 3: "ABCDEFGHIJKLMNOPQRST", 4: "ABCDEFGHIJKLMNOPQRST",
   5: "ABCDEFGHIJKLMNOPQRST", 6: "ABCDEFGHIJKLMNOPQRST", 7: "AB", 8: "ABCD", 9: "ABCDEFGHIJ", 10: "ABCDEFGHIJ",
-  11: "ABCD", 12: "ABCD", 13: "ABCDEF", 14: "ABCDEFGHIJKL" };
+  11: "ABCD", 12: "ABCD", 13: "ABCDEF", 14: "ABCDEFGHIJKL", 15: "ABCDEF" };
 export const SEATS = new Set(Object.entries(RANGES).flatMap(([t, ls]) => [...ls].map(l => t + l)));
 
 // Seats sold before online sales started. Loaded once, when the service first runs.
