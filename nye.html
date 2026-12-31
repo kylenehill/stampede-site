@@ -22,7 +22,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New Year's Eve Tickets | Stampede Bar &amp; Grill Livermore</title>
-<meta name="description" content="New Year's Eve Dinner, Dancing &amp; Live Music at Stampede Bar &amp; Grill, Thursday December 31, 2026. Pick your seats and buy tickets, $100 per seat.">
+<meta name="description" content="New Year's Eve Dinner, Dancing &amp; Live Music at Stampede Bar &amp; Grill, Thursday December 31, 2026. At the door pricing for first-come, first-serve bar seating, dining room tables sold out.">
 <link rel="canonical" href="https://stampedelivermore.com/nye.html">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -33,7 +33,7 @@
   :root {
     --black:#000; --black-soft:#0d0000; --black-mid:#111; --red:#CC0000; --red-bright:#E00000; --red-dark:#7a0000;
     --gold:#d9a441; --white:#fff; --white-dim:rgba(255,255,255,.88); --white-muted:rgba(255,255,255,.6);
-    --border-red:rgba(204,0,0,.45); --border-white:rgba(255,255,255,.13); --nav-h:80px; --c:34px; --g:3px;
+    --border-red:rgba(204,0,0,.45); --border-white:rgba(255,255,255,.13); --nav-h:80px;
     color-scheme:dark;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -80,86 +80,11 @@
   .info p{color:var(--white-dim);font-size:.95rem;line-height:1.6}
   .info a{color:var(--red-bright)}
 
-  /* seat map */
-  .seats-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.5rem}
-  .box{border:2px solid var(--red);min-width:0;background:#050000}
-  .box-head{border-bottom:2px solid var(--red);padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--white-muted)}
-  .box-head b{color:var(--white)}
-  .box-head b.r{color:var(--red-bright)}
-  .legend{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;padding:.75rem 1rem;border-bottom:1px solid var(--border-white);font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white-muted)}
-  .legend span{display:inline-flex;align-items:center;gap:.4rem}
-  .sw{width:14px;height:14px;border:2px solid rgba(255,255,255,.55);background:#000;display:inline-block}
-  .sw.sel{background:var(--red);border-color:var(--red)}
-  .sw.sold{background:#1a1a1a;border-color:#333}
-  .sw.hi{background:rgba(217,164,65,.55);border-color:var(--gold)}
-  .sw.lo{background:rgba(52,120,210,.45);border-color:#4a90e2}
-  .hint{display:none;padding:.5rem 1rem;font-size:.8rem;color:var(--white-muted);border-bottom:1px solid var(--border-white)}
-  .scroller{overflow:auto;-webkit-overflow-scrolling:touch}
-  .room{display:grid;grid-template-columns:repeat(29,var(--c));grid-auto-rows:var(--c);gap:var(--g);padding:1rem;width:max-content;margin:0 auto;position:relative}
-  .surf{border-radius:4px;z-index:0;margin:-4px}
-  .surf.hi{background:rgba(217,164,65,.38);border:2px solid var(--gold)}
-  .surf.lo{background:rgba(52,120,210,.32);border:2px solid #4a90e2}
-  .area{z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--white-muted);background:#161010;border:1px dashed rgba(255,255,255,.25);padding:2px;line-height:1.25}
-  .area.stage{font-family:'Rye',serif;letter-spacing:.15em;font-size:1rem;color:var(--white);background:var(--red-dark);border:1px solid var(--red)}
-  .area.vip{background:#1c0d00;border:1px solid var(--gold);color:var(--gold);text-decoration:none;cursor:pointer}
-  .area.vip:hover{background:#2a1400}
-  .area.rsvd{background:#1a1a1a;border:1px solid var(--border-white);color:var(--white-muted)}
-  .area.vert{writing-mode:vertical-rl}
-  .seat{z-index:2;font-family:'Oswald',sans-serif;font-weight:500;font-size:.68rem;padding:0;background:#000;color:var(--white);border:2px solid rgba(255,255,255,.55);border-radius:3px;cursor:pointer;transition:background .1s,border-color .1s;touch-action:manipulation}
-  .seat:hover:not(:disabled){border-color:var(--red-bright);color:var(--red-bright)}
-  .seat.sel,.seat.sel:hover{background:var(--red);border-color:var(--red);color:var(--white)}
-  .seat:disabled{background:#1a1a1a;border-color:#2c2c2c;color:#555;cursor:not-allowed;text-decoration:line-through}
-  .seat:focus-visible,.btn:focus-visible,.tbl-btn:focus-visible{outline:2px solid var(--white);outline-offset:2px}
-
-  /* by-table picker */
-  .bytable{padding:1rem;border-top:1px solid var(--border-white)}
-  .bytable label{font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white-muted);display:block;margin-bottom:.5rem}
-  .tbl-list{display:flex;flex-wrap:wrap;gap:6px}
-  .tbl-btn{font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:.05em;background:#000;color:var(--white);border:1px solid var(--border-red);padding:.45rem .7rem;cursor:pointer;min-height:40px}
-  .tbl-btn small{display:block;font-size:.65rem;color:var(--white-muted);letter-spacing:.08em;text-transform:uppercase}
-  .tbl-btn.on{border-color:var(--red);background:#1a0000}
-  .tbl-btn.full{opacity:.45}
-  .tbl-seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:.9rem}
-  .tbl-seats .seat{width:48px;height:44px;font-size:.85rem}
-  .tbl-seats .none{color:var(--white-muted);font-size:.9rem}
-
-  /* order panel */
-  .order{max-width:640px;width:100%;margin:0 auto}
-  .order-body{padding:1rem;display:flex;flex-direction:column;gap:.9rem}
-  .order h3{font-family:'Rye',serif;color:var(--red);font-size:1.25rem}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
-  .chip{font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:.05em;border:1px solid var(--red);padding:.15rem .5rem;cursor:pointer;background:none;color:var(--white)}
-  .chip::after{content:" \00d7";color:var(--white-muted)}
-  .empty{color:var(--white-muted);font-size:.9rem}
-  .line{display:flex;justify-content:space-between;font-family:'Oswald',sans-serif;font-size:.95rem;color:var(--white-dim);font-variant-numeric:tabular-nums}
-  .total{border-top:2px dotted var(--red);padding-top:.7rem;font-size:1.15rem;font-weight:700;color:var(--white);text-transform:uppercase}
-  .total span:last-child{color:var(--red-bright)}
-  .small{color:var(--white-muted);font-size:.82rem;line-height:1.6}
-  .small a{color:var(--red-bright)}
-  .steps{border:1px solid var(--gold);background:#120a00;padding:.9rem;font-size:.9rem;line-height:1.55;color:var(--white-dim)}
-  .steps ol{padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
-  .steps b{color:var(--white)}
-  .steps .btn{width:100%;margin-top:.4rem;padding:.65rem 1rem;font-size:.85rem}
-  .copied{color:#9be59b;font-size:.8rem}
-  .seat.held,.seat.held:disabled{background:repeating-linear-gradient(45deg,#3a0000 0 4px,#160000 4px 8px);border-color:#5a0000;color:rgba(255,255,255,.45);text-decoration:none}
-  .sw.held{background:repeating-linear-gradient(45deg,#3a0000 0 3px,#160000 3px 6px);border-color:#5a0000}
-  .entrees{display:flex;flex-direction:column;gap:.5rem}
-  .entree{display:grid;grid-template-columns:44px minmax(0,1fr);gap:.5rem;align-items:center}
-  .entree b{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.04em}
-  .entree select{width:100%;font:500 .95rem 'Barlow',sans-serif;background:#000;color:var(--white);border:1px solid var(--border-red);padding:.5rem .4rem;min-height:42px}
-  .entree select.need{border-color:var(--red-bright);box-shadow:0 0 0 1px var(--red-bright)}
+  .door{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(1.15rem,3vw,1.6rem);line-height:1.4;text-align:center;text-wrap:balance;color:var(--white);max-width:760px;margin:1.5rem auto 0;padding:1.1rem 1.25rem;border:2px solid var(--gold);background:#120a00}
   .note{font-size:.9rem;line-height:1.55;padding:.75rem .9rem;border:1px solid var(--border-red);background:#1a0000;color:var(--white-dim)}
   .note.ok{border-color:#4caf50;background:rgba(0,150,0,.15);color:#c8f5c8}
   .note b{color:var(--white)}
 
-  /* mobile bottom bar */
-  .bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:900;background:#0a0000;border-top:2px solid var(--red);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:.75rem}
-  .bar .t{font-family:'Oswald',sans-serif;font-size:.95rem;letter-spacing:.05em}
-  .bar .t b{color:var(--red-bright)}
-  .bar .btn{padding:.6rem 1.1rem;font-size:.85rem}
-
-  .bar.show:not(.away){display:flex}
-  body.has-bar footer{padding-bottom:5rem}
   footer{background:var(--black);color:var(--white-muted);text-align:center;padding:1.75rem 2rem;font-size:.85rem;border-top:2px solid var(--red);font-family:'Oswald',sans-serif;letter-spacing:.05em}
   footer a{color:var(--red)}
 
@@ -167,13 +92,12 @@
     .nav-links{display:none}.hamburger{display:flex}
   }
   @media (max-width:700px){
-    :root{--nav-h:64px;--c:30px;--g:2px}
+    :root{--nav-h:64px}
     .nav-logo img{height:50px}
     nav{padding:0 1rem}
     .section{padding:2.25rem 1rem}
     .flyers{grid-template-columns:1fr;gap:1rem}
     .info{grid-template-columns:1fr}
-    .hint{display:block}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -202,10 +126,11 @@
       <p class="eyebrow">Dinner &middot; Dancing &middot; Live Music</p>
       <h1>New Year's Eve at Stampede</h1>
       <div class="red-dotted"></div>
-      <p class="meta">Thursday, December 31, 2026 &middot; 7 PM &middot; <span>$100 per seat</span></p>
+      <p class="meta">Thursday, December 31, 2026 &middot; 7 PM</p>
+      <p class="door">At the door pricing for <span style="white-space:nowrap">first-come,</span> <span style="white-space:nowrap">first-serve</span> bar seating, dining room tables sold out</p>
+      <div class="note" id="banner" hidden style="margin-top:1.25rem"></div>
       <div class="cta-row">
-        <a class="btn" href="#seats">Pick Your Seats</a>
-        <a class="btn ghost" href="tel:+19252008783">Call (925) 200-8783</a>
+        <a class="btn" href="tel:+19252008783">Call (925) 200-8783</a>
       </div>
 
       <div class="flyers">
@@ -221,229 +146,16 @@
     </div>
   </section>
 
-  <section class="section" id="seats" style="padding-top:0">
-    <div class="container">
-      <p class="eyebrow">Tickets</p>
-      <h2>Pick Your Seats</h2>
-      <div class="red-dotted" style="margin-bottom:0"></div>
-      <div class="note" id="banner" hidden style="margin-top:1.25rem"></div>
-
-      <div class="seats-wrap">
-        <div class="box">
-          <div class="box-head"><span>&#9733; Floor Plan &#9733;</span><span><b class="r" id="openCount">0</b> <b>seats open</b></span></div>
-          <div class="legend">
-            <span><i class="sw"></i>Open</span>
-            <span><i class="sw sel"></i>Your seats</span>
-            <span><i class="sw held"></i>On hold</span>
-            <span><i class="sw sold"></i>Sold</span>
-            <span><i class="sw hi"></i>High-top table</span>
-            <span><i class="sw lo"></i>Low-top table</span>
-          </div>
-          <p class="hint">Swipe the floor plan to see the whole room, or pick a table below.</p>
-          <div class="scroller" id="scroller"><div class="room" id="room"></div></div>
-          <div class="bytable">
-            <label>Or pick by table</label>
-            <div class="tbl-list" id="tblList"></div>
-            <div class="tbl-seats" id="tblSeats"></div>
-          </div>
-        </div>
-
-        <aside class="box order" id="order" aria-live="polite">
-          <div class="box-head"><span>&#9733; Your Order &#9733;</span></div>
-          <div class="order-body">
-            <h3>Your Seats</h3>
-            <div class="chips" id="chips"></div>
-            <div class="entrees" id="entrees"></div>
-            <div class="line"><span id="qty">0 tickets</span><span id="sub">$0</span></div>
-            <div class="line" id="upLine" hidden><span>Entr&eacute;e upgrades</span><span id="up">$0</span></div>
-            <div class="line total"><span>Total</span><span id="total">$0</span></div>
-            <p class="small" style="margin-top:-.5rem">Plus sales tax, added at checkout.</p>
-            <button class="btn" id="buy" disabled>Buy Tickets</button>
-            <div class="note" id="msg" hidden></div>
-            <div class="steps" id="steps" hidden>
-              <ol>
-                <li>Copy your seats and entr&eacute;es: <b id="seatText"></b><button class="btn ghost" id="copy" type="button">Copy seat numbers</button><span class="copied" id="copied" hidden>Copied.</span></li>
-                <li>On the Square checkout, buy <b id="qtyText"></b> and paste your seats and entr&eacute;es in the attendee details box.</li>
-                <li>We'll confirm your seats. Questions? Call <a href="tel:+19252008783">(925) 200-8783</a>.</li>
-              </ol>
-              <a class="btn" id="squareLink" href="https://square.link/u/ho3xu0sA" target="_blank" rel="noopener">Continue to Square checkout</a>
-            </div>
-            <p class="small">Tap open seats to add them, then pick an entr&eacute;e for each seat.<span id="holdNote" hidden> Your seats are held for 15 minutes while you pay on Square.</span></p>
-            <p class="small"><b>Bar and perimeter seating</b> are first come, first served. <b>The Boar's Nest</b> is reserved for New Year's Eve.</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
   <footer><p>&copy; 2026 Stampede Bar &amp; Grill &middot; All Rights Reserved</p><p style="margin-top:.4rem;font-size:.8rem;opacity:.6">1790 First Street, Livermore, CA 94550 &middot; <a href="tel:+19252008783">(925) 200-8783</a></p></footer>
 </div>
-
-<div class="bar" id="bar"><span class="t" id="barText"></span><a class="btn" href="#order">Checkout</a></div>
 
 <script>
 function toggleMobile(){document.getElementById("mobileMenu").classList.toggle("open");document.getElementById("hamburger").classList.toggle("open");}
 
-/* ===================== EVENT SETTINGS =====================
-   SOLD: seats already paid for. To mark more seats sold, add them here. */
-const PRICE = 100;
-/* Seat service address. Leave empty to fall back to the plain Square link. */
+/* Online seat sales are closed. This only confirms payment for buyers coming
+   back from a Square checkout that was already open. */
 const API = "https://stampede-tickets.kylene-hill14.workers.dev";
-const SOLD = [
-  "9A","9B","9C","9D","9E","9F","9G","9H","9I","9J",
-  "10A","10B","10C","10D","10E","10F","10G","10H","10I","10J",
-  "14A","14B","14C","14D","14E","14F","14G","14H","14I","14J","14K","14L",
-  "5A","5B","5C","5S","5T"
-];
-const HIGH_TOP = [3,4,5,6,7,8];
-const ENTREES = [
-  ["salmon","Salmon Meal",0],["scampi","Shrimp Scampi Meal",0],["primerib8","8 oz Prime Rib Meal",0],
-  ["tips","Tenderloin Tip Meal",0],["alfredo","Chicken Alfredo",0],
-  ["nysteak","NY Steak Meal",15],["ribs","Half Rack of Ribs",15],
-  ["primerib14","14 oz Prime Rib Meal",20],["surfturf","Surf & Turf",20]
-];          // tables 1, 2 and 9-15 are low top
-/* Seat positions from Event Seating Layout.xlsx: [seat, row, column, rowSpan, colSpan] */
-const SEATS = [["3K",5,8,1,2],["4K",5,13,1,2],["5K",5,17,1,2],["6K",5,21,1,2],["3J",6,8,1,1],["3L",6,9,1,1],["4J",6,13,1,1],["4L",6,14,1,1],["5J",6,17,1,1],["5L",6,18,1,1],["6J",6,21,1,1],["6L",6,22,1,1],["3I",7,8,1,1],["3M",7,9,1,1],["4I",7,13,1,1],["4M",7,14,1,1],["5I",7,17,1,1],["5M",7,18,1,1],["6I",7,21,1,1],["6M",7,22,1,1],["3H",8,8,1,1],["3N",8,9,1,1],["4H",8,13,1,1],["4N",8,14,1,1],["5H",8,17,1,1],["5N",8,18,1,1],["6H",8,21,1,1],["6N",8,22,1,1],["7A",8,28,1,1],["7B",8,29,1,1],["3G",9,8,1,1],["3O",9,9,1,1],["4G",9,13,1,1],["4O",9,14,1,1],["5G",9,17,1,1],["5O",9,18,1,1],["6G",9,21,1,1],["6O",9,22,1,1],["3F",10,8,1,1],["3P",10,9,1,1],["4F",10,13,1,1],["4P",10,14,1,1],["5F",10,17,1,1],["5P",10,18,1,1],["6F",10,21,1,1],["6P",10,22,1,1],["8A",10,28,1,1],["8B",10,29,1,1],["3E",11,8,1,1],["3Q",11,9,1,1],["4E",11,13,1,1],["4Q",11,14,1,1],["5E",11,17,1,1],["5Q",11,18,1,1],["6E",11,21,1,1],["6Q",11,22,1,1],["8D",11,28,1,1],["8C",11,29,1,1],["3D",12,8,1,1],["3R",12,9,1,1],["4D",12,13,1,1],["4R",12,14,1,1],["5D",12,17,1,1],["5R",12,18,1,1],["6D",12,21,1,1],["6R",12,22,1,1],["3C",13,8,1,1],["3S",13,9,1,1],["4C",13,13,1,1],["4S",13,14,1,1],["5C",13,17,1,1],["5S",13,18,1,1],["6C",13,21,1,1],["6S",13,22,1,1],["3B",14,8,1,1],["3T",14,9,1,1],["4B",14,13,1,1],["4T",14,14,1,1],["5B",14,17,1,1],["5T",14,18,1,1],["6B",14,21,1,1],["6T",14,22,1,1],["3A",15,8,1,2],["4A",15,13,1,2],["5A",15,17,1,2],["6A",15,21,1,2],["9A",18,11,2,1],["9B",18,12,1,1],["9C",18,13,1,1],["9D",18,14,1,1],["9E",18,15,1,1],["9F",18,16,2,1],["10A",18,18,2,1],["10B",18,19,1,1],["10C",18,20,1,1],["10D",18,21,1,1],["10E",18,22,1,1],["10F",18,23,2,1],["9J",19,12,1,1],["9I",19,13,1,1],["9H",19,14,1,1],["9G",19,15,1,1],["10J",19,19,1,1],["10I",19,20,1,1],["10H",19,21,1,1],["10G",19,22,1,1],["14G",19,27,1,2],["14F",20,27,1,1],["14H",20,28,1,1],["2A",21,4,1,1],["2B",21,5,1,1],["2C",21,6,1,1],["2D",21,7,1,1],["2E",21,8,2,1],["14E",21,27,1,1],["14I",21,28,1,1],["2F",22,4,1,1],["2G",22,5,1,1],["2H",22,6,1,1],["2I",22,7,1,1],["11A",22,13,1,1],["11B",22,14,1,1],["12A",22,17,1,1],["12B",22,18,1,1],["13A",22,23,1,1],["13B",22,24,1,1],["13C",22,25,1,1],["14D",22,27,1,1],["14J",22,28,1,1],["11D",23,13,1,1],["11C",23,14,1,1],["12D",23,17,1,1],["12C",23,18,1,1],["13F",23,23,1,1],["13E",23,24,1,1],["13D",23,25,1,1],["15A",22,20,1,1],["15B",22,21,1,1],["15F",23,20,1,1],["15C",23,21,1,1],["15E",24,20,1,1],["15D",24,21,1,1],["14C",23,27,1,1],["14K",23,28,1,1],["14B",24,27,1,1],["14L",24,28,1,1],["1A",25,4,1,1],["1B",25,5,1,1],["1C",25,6,1,1],["1D",25,7,1,1],["1E",25,8,1,1],["1F",25,9,1,1],["1G",25,10,2,1],["14A",25,27,1,2],["1H",26,4,1,1],["1I",26,5,1,1],["1J",26,6,1,1],["1K",26,7,1,1],["1L",26,8,1,1],["1M",26,9,1,1]];
-/* Non-bookable areas: [label, row, col, rowSpan, colSpan, kind] */
-const AREAS = [
-  ["Bar &middot; first come, first served",1,7,1,17,""],
-  ["Perimeter",1,4,5,1,"vert"],["Perimeter",1,29,6,1,"vert"],["Perimeter",13,29,5,1,"vert"],["Perimeter",26,29,4,1,"vert"],
-  ["Boar's Nest<br>Reserved",14,1,5,2,"rsvd"],
-  ["Stage",32,18,5,12,"stage"]
-];
-/* ========================================================== */
-
-let sold = new Set(SOLD), held = new Set();
-const picks = new Set(), choice = {};
-const EXTRA = Object.fromEntries(ENTREES.map(e => [e[0], e[2]]));
-const NAME = Object.fromEntries(ENTREES.map(e => [e[0], e[1]]));
-let live = false;
-const tableOf = s => parseInt(s, 10);
-const order = (a,b) => tableOf(a)-tableOf(b) || a.localeCompare(b);
-let openTable = null;
-
-function build(){
-  const room = document.getElementById("room");
-  // shrink rows that hold no seats or areas so the room stays compact
-  const used = new Set();
-  [...SEATS, ...AREAS.filter(a => a[5] !== "vert")].forEach(x => { for (let i = 0; i < x[3]; i++) used.add(x[1] + i); });
-  room.style.gridTemplateRows = Array.from({length: 36}, (_, i) => used.has(i + 1) ? "var(--c)" : "10px").join(" ");
-  // table surfaces behind the seats
-  const box = {};
-  SEATS.forEach(([s,r,c,rs,cs]) => { const t = tableOf(s), b = box[t] || (box[t] = {r0:r,c0:c,r1:r+rs,c1:c+cs});
-    b.r0=Math.min(b.r0,r); b.c0=Math.min(b.c0,c); b.r1=Math.max(b.r1,r+rs); b.c1=Math.max(b.c1,c+cs); });
-  Object.entries(box).forEach(([t,b]) => { const d = document.createElement("div");
-    d.className = "surf " + (HIGH_TOP.includes(+t) ? "hi" : "lo");
-    d.style.gridArea = `${b.r0} / ${b.c0} / ${b.r1} / ${b.c1}`; d.title = "Table " + t; room.appendChild(d); });
-  AREAS.forEach(([label,r,c,rs,cs,kind]) => {
-    const d = document.createElement(kind === "vip" ? "a" : "div");
-    d.className = "area " + kind; d.innerHTML = label; d.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`;
-    if (kind === "vip") { d.href = "tel:+19252008783"; d.setAttribute("aria-label","The Boar's Nest, private space. Call (925) 200-8783 to reserve"); }
-    if (kind === "rsvd") d.setAttribute("aria-label","The Boar's Nest, reserved");
-    room.appendChild(d);
-  });
-  SEATS.forEach(([s,r,c,rs,cs]) => { const b = seatBtn(s); b.style.gridArea = `${r} / ${c} / span ${rs} / span ${cs}`; room.appendChild(b); });
-}
-function seatBtn(s){
-  const b = document.createElement("button");
-  b.className = "seat"; b.textContent = s; b.dataset.seat = s; b.type = "button";
-  b.onclick = () => toggle(s);
-  applyState(b);
-  return b;
-}
-function applyState(b){
-  const s = b.dataset.seat, t = tableOf(s), kind = HIGH_TOP.includes(t) ? "high-top" : "low-top";
-  const isSold = sold.has(s), isHeld = !isSold && held.has(s), on = picks.has(s);
-  b.disabled = isSold || isHeld; b.classList.toggle("held", isHeld); b.classList.toggle("sel", on);
-  b.setAttribute("aria-label", `Seat ${s}, table ${t}, ${kind}` + (isSold ? ", sold" : isHeld ? ", on hold" : ""));
-  if (b.disabled) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", on);
-}
-const taken = s => sold.has(s) || held.has(s);
-function toggle(s){ if (taken(s)) return; picks.has(s) ? picks.delete(s) : picks.add(s); document.getElementById("steps").hidden = true; hideMsg(); render(); }
-function render(){
-  document.querySelectorAll(".room .seat[data-seat]").forEach(applyState);
-  const list = [...picks].sort(order), n = list.length;
-  document.getElementById("openCount").textContent = SEATS.filter(x => !taken(x[0])).length - n;
-  document.getElementById("chips").innerHTML = n ? list.map(s => `<button class="chip" type="button" data-rm="${s}" aria-label="Remove seat ${s}">${s}</button>`).join("") : '<span class="empty">No seats picked yet.</span>';
-  document.querySelectorAll("[data-rm]").forEach(c => c.onclick = () => toggle(c.dataset.rm));
-  const box = document.getElementById("entrees");
-  box.innerHTML = list.map(s => `<label class="entree"><b>${s}</b><select data-entree="${s}" aria-label="Entrée for seat ${s}"><option value="">Pick an entrée&hellip;</option>${ENTREES.map(([k,nm,x]) => `<option value="${k}"${choice[s]===k?" selected":""}>${nm.replace("&","&amp;")}${x?` (+$${x})`:""}</option>`).join("")}</select></label>`).join("");
-  box.querySelectorAll("select").forEach(el => el.onchange = () => { choice[el.dataset.entree] = el.value; el.classList.remove("need"); document.getElementById("steps").hidden = true; hideMsg(); render(); });
-  const up = list.reduce((a,s) => a + (EXTRA[choice[s]] || 0), 0), total = n*PRICE + up;
-  document.getElementById("qty").textContent = `${n} ticket${n===1?"":"s"} × $${PRICE}`;
-  document.getElementById("sub").textContent = "$" + (n*PRICE).toLocaleString();
-  document.getElementById("upLine").hidden = !up; document.getElementById("up").textContent = "$" + up;
-  document.getElementById("total").textContent = "$" + total.toLocaleString();
-  document.getElementById("buy").disabled = !n;
-  const bar = document.getElementById("bar");
-  bar.classList.toggle("show", n > 0); document.body.classList.toggle("has-bar", n > 0);
-  document.getElementById("barText").innerHTML = `${n} seat${n===1?"":"s"} &middot; <b>$${total.toLocaleString()}</b>`;
-  renderTables();
-}
-function renderTables(){
-  const tables = [...new Set(SEATS.map(x => tableOf(x[0])))].sort((a,b)=>a-b);
-  document.getElementById("tblList").innerHTML = tables.map(t => {
-    const open = SEATS.filter(x => tableOf(x[0])===t && !taken(x[0])).length;
-    return `<button type="button" class="tbl-btn${t===openTable?" on":""}${open?"":" full"}" data-t="${t}" aria-expanded="${t===openTable}">Table ${t}<small>${HIGH_TOP.includes(t)?"High top":"Low top"} &middot; ${open?open+" open":"Sold out"}</small></button>`;
-  }).join("");
-  document.querySelectorAll(".tbl-btn").forEach(b => b.onclick = () => { openTable = (openTable === +b.dataset.t) ? null : +b.dataset.t; renderTables(); });
-  const box = document.getElementById("tblSeats"); box.innerHTML = "";
-  if (openTable !== null) {
-    const seats = SEATS.map(x => x[0]).filter(s => tableOf(s) === openTable).sort(order);
-    if (seats.every(taken)) box.innerHTML = '<span class="none">No open seats at this table.</span>';
-    seats.forEach(s => box.appendChild(seatBtn(s)));
-  }
-}
-function showMsg(html, ok){ const m = document.getElementById("msg"); m.innerHTML = html; m.className = "note" + (ok ? " ok" : ""); m.hidden = false; }
-function hideMsg(){ document.getElementById("msg").hidden = true; }
-const pickText = () => [...picks].sort(order).map(s => `${s} ${NAME[choice[s]] || "(entrée?)"}`).join(", ");
-function showFallback(){
-  const n = picks.size;
-  document.getElementById("seatText").textContent = pickText();
-  document.getElementById("qtyText").textContent = n + " ticket" + (n===1?"":"s");
-  document.getElementById("copied").hidden = true;
-  document.getElementById("steps").hidden = false;
-}
-document.getElementById("buy").onclick = async () => {
-  const list = [...picks].sort(order), n = list.length;
-  const missing = list.filter(s => !choice[s]);
-  if (missing.length) {
-    document.querySelectorAll("#entrees select").forEach(el => el.classList.toggle("need", !choice[el.dataset.entree]));
-    showMsg("Please pick an entrée for seat " + missing.join(", ") + ".");
-    return;
-  }
-  if (typeof gtag === "function") gtag("event", "nye_seats_chosen", { value: n * PRICE, seats: n });
-  if (!live) { showFallback(); return; }
-  const btn = document.getElementById("buy"); btn.disabled = true; btn.textContent = "Holding your seats…"; hideMsg();
-  try {
-    const r = await fetch(API + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ seats: list, entrees: Object.fromEntries(list.map(s => [s, choice[s]])) }) });
-    const d = await r.json().catch(() => ({}));
-    if (r.ok && d.url) {
-      try { sessionStorage.setItem("nyeHold", JSON.stringify({ hold: d.hold, seats: list })); } catch (e) {}
-      if (typeof gtag === "function") gtag("event", "nye_checkout_click", { seats: n });
-      location.href = d.url; return;
-    }
-    if (r.status === 409 && d.taken) { d.taken.forEach(s => picks.delete(s)); await refresh(); }
-    showMsg(d.error || "We couldn't start checkout. Please try again.");
-    if (r.status >= 500) showFallback();
-  } catch (e) {
-    showMsg("We couldn't reach the ticket system. You can still buy below, or call <a href=\"tel:+19252008783\">(925) 200-8783</a>.");
-    showFallback();
-  }
-  btn.textContent = "Buy Tickets"; render();
-};
-async function refresh(){
-  if (!API) return false;
-  try {
-    const r = await fetch(API + "/seats", { cache: "no-store" });
-    if (!r.ok) throw 0;
-    const d = await r.json();
-    sold = new Set(d.sold); held = new Set(d.held);
-    [...picks].forEach(s => { if (taken(s)) picks.delete(s); });
-    live = true; document.getElementById("holdNote").hidden = false; render(); return true;
-  } catch (e) { live = false; return false; }
-}
+const order = (a,b) => parseInt(a, 10)-parseInt(b, 10) || a.localeCompare(b);
 async function checkReturn(){
   const q = new URLSearchParams(location.search), hold = q.get("hold");
   if (!hold || !API) return;
@@ -456,28 +168,15 @@ async function checkReturn(){
         banner.className = "note ok";
         banner.innerHTML = `<b>You're all set!</b> Seats ${d.seats.sort(order).join(", ")} are yours. Square has emailed your receipt. See you on New Year's Eve!`;
         if (typeof gtag === "function") gtag("event", "nye_purchase", { seats: d.seats.length });
-        await refresh(); return;
+        return;
       }
-      if (d.status === "expired") { banner.innerHTML = "Your seat hold ended before payment went through, so those seats were released. If you were charged, call us at <a href=\"tel:+19252008783\">(925) 200-8783</a>."; await refresh(); return; }
+      if (d.status === "expired") { banner.innerHTML = "Your seat hold ended before payment went through, so those seats were released. If you were charged, call us at <a href=\"tel:+19252008783\">(925) 200-8783</a>."; return; }
     } catch (e) {}
     await new Promise(r => setTimeout(r, 3000));
   }
-  banner.innerHTML = "Your payment is still processing. Your seats stay held, and this page will show them as sold shortly. Questions? Call <a href=\"tel:+19252008783\">(925) 200-8783</a>.";
+  banner.innerHTML = "Your payment is still processing. Your seats stay held. Questions? Call <a href=\"tel:+19252008783\">(925) 200-8783</a>.";
 }
-document.getElementById("copy").onclick = async () => {
-  const text = "Seats: " + pickText();
-  try { await navigator.clipboard.writeText(text); } catch (e) {
-    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove();
-  }
-  document.getElementById("copied").hidden = false;
-};
-document.getElementById("squareLink").onclick = () => { if (typeof gtag === "function") gtag("event", "nye_checkout_click", { seats: picks.size }); };
-build(); render();
-refresh().then(() => { if (live) setInterval(refresh, 30000); checkReturn(); });
-// hide the mobile checkout bar while the order box is on screen
-if ("IntersectionObserver" in window) new IntersectionObserver(e => document.getElementById("bar").classList.toggle("away", e[0].isIntersecting)).observe(document.getElementById("order"));
-// start the map scrolled to the middle of the room on small screens
-const sc = document.getElementById("scroller"); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+checkReturn();
 </script>
 </body>
 </html>
